@@ -3,7 +3,8 @@
 
 @section('content')
 <section class="hero">
-    <div class="container hero-inner">
+    <div class="container hero-inner hero-grid">
+        <div>
         <p class="hero-place">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             {{ config('atv.park.location') }}
@@ -14,6 +15,16 @@
             <a href="{{ route('booking.create') }}" class="btn btn-hivis">Book a ride</a>
             <a href="#rides" class="btn btn-ghost-light">Compare rides</a>
         </div>
+        </div>
+        @php($photo = 'https://images.unsplash.com/photo-1612118756064-5403ff7747de?auto=format&fit=crop&q=70')
+        <figure class="hero-photo">
+            <img src="{{ $photo }}&w=760&h=950"
+                 srcset="{{ $photo }}&w=480&h=600 480w, {{ $photo }}&w=760&h=950 760w, {{ $photo }}&w=1140&h=1425 1140w"
+                 sizes="(max-width: 860px) 100vw, 440px"
+                 width="760" height="950" fetchpriority="high"
+                 alt="A rider in a helmet driving a red ATV along a muddy dirt track">
+            <figcaption>Photo by <a href="https://unsplash.com/@mannydream?utm_source=atv_booking_system&utm_medium=referral">Manny Moreno</a> on <a href="https://unsplash.com/?utm_source=atv_booking_system&utm_medium=referral">Unsplash</a></figcaption>
+        </figure>
     </div>
 
     {{-- Layered hills with the trail winding through them --}}

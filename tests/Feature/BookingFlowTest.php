@@ -48,7 +48,13 @@ class BookingFlowTest extends TestCase
         $this->get(route('payment.show', $booking))->assertOk()->assertSee('RM 300.00');
 
         $this->post(route('payment.process', $booking), ['method' => 'fpx'])
-            ->assertRedirect(route('booking.show', $booking));
+            ->assertRedirect(route('booking.show', $booking))
+            ->assertSessionHas('just_paid', true);
+
+        // The confirmation popup shows once, right after paying...
+        $this->get(route('booking.show', $booking))->assertSee('Booking confirmed')->assertSee('paid-dialog', false);
+        // ...and not on later visits.
+        $this->get(route('booking.show', $booking))->assertDontSee('paid-dialog', false);
 
         $booking->refresh();
         $this->assertSame('confirmed', $booking->status);

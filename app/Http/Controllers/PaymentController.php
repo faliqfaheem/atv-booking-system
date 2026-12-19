@@ -75,7 +75,7 @@ class PaymentController extends Controller
                 ->with('error', 'Payment could not be completed. The payment window may have expired.');
         }
 
-        // The booking page itself shows the "you're booked" confirmation.
-        return redirect()->route('booking.show', $booking);
+        // The booking page opens a "booking confirmed" popup once, right after payment.
+        return redirect()->route('booking.show', $booking)->with('just_paid', true);
     }
 }

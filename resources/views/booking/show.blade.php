@@ -59,4 +59,37 @@
     </div></div>
 </div>
 </section>
+
+@if (session('just_paid') && $booking->status === 'confirmed')
+<dialog class="success-dialog" id="paid-dialog" aria-labelledby="paid-title" aria-describedby="paid-desc">
+    <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+    </div>
+    <h2 id="paid-title">Booking confirmed</h2>
+    <p id="paid-desc" class="muted">Payment received. See you on the trail!</p>
+    <div class="success-ref">
+        <span class="small muted">Your booking reference</span>
+        <strong>{{ $booking->reference }}</strong>
+    </div>
+    <dl class="success-facts">
+        <div><dt>Ride</dt><dd>{{ $booking->package->name }}</dd></div>
+        <div><dt>When</dt><dd>{{ $booking->booking_date->format('D, j M') }}, {{ \Illuminate\Support\Carbon::createFromFormat('H:i', $booking->time_slot)->format('g:i A') }}</dd></div>
+        <div><dt>Riders</dt><dd>{{ $booking->riders }}</dd></div>
+        <div><dt>Paid</dt><dd>{{ config('atv.currency') }} {{ number_format($booking->total_amount, 2) }}</dd></div>
+    </dl>
+    <p class="small muted">Arrive 15 minutes early and show this reference at the counter.</p>
+    <form method="dialog" class="success-actions">
+        <button type="button" class="btn btn-outline" onclick="window.print()">Print ticket</button>
+        <button class="btn btn-primary" autofocus>View my booking</button>
+    </form>
+</dialog>
+<script>
+    (() => {
+        const d = document.getElementById('paid-dialog');
+        if (!d) return;
+        if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+        d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    })();
+</script>
+@endif
 @endsection
