@@ -4,8 +4,8 @@
 @section('content')
 <section class="section">
 <div class="container">
-    <h1>Book your ATV ride</h1>
-    <p class="muted">Fill in the details below. You'll pay on the next step.</p>
+    <h1>Book a ride</h1>
+    <p class="muted">Choose your ride and time, then add your details. You'll pay on the next page.</p>
 
     @if ($packages->isEmpty())
         <div class="alert alert-error">No packages are available for booking right now.</div>
@@ -14,7 +14,8 @@
         @csrf
         <div class="layout-2">
             <div class="card"><div class="card-body">
-                <h3>1. Ride details</h3>
+                <div class="form-step">
+                <h2 class="step-title"><span>1</span>Ride and time</h2>
                 <div class="field">
                     <label for="package_id">Package</label>
                     <select name="package_id" id="package_id" @error('package_id') aria-invalid="true" aria-describedby="package_id-error" @enderror @class(['is-invalid' => $errors->has('package_id')])>
@@ -36,28 +37,35 @@
                         @error('booking_date')<div class="error" id="booking_date-error">{{ $message }}</div>@enderror
                     </div>
                     <div class="field">
-                        <label for="riders">Number of riders</label>
-                        <input type="number" name="riders" id="riders" @error('riders') aria-invalid="true" aria-describedby="riders-error" @enderror min="1" max="{{ $selected?->max_riders ?? 1 }}" value="{{ old('riders', 1) }}"
-                               @class(['is-invalid' => $errors->has('riders')]) required>
-                        <div class="muted small" id="riders-hint">One ATV per rider.</div>
+                        <label for="riders">Riders</label>
+                        <div class="stepper">
+                            <button type="button" data-step="-1" aria-label="One rider fewer">−</button>
+                            <input type="number" name="riders" id="riders" min="1" max="{{ $selected?->max_riders ?? 1 }}" value="{{ old('riders', 1) }}" inputmode="numeric"
+                                   @class(['is-invalid' => $errors->has('riders')]) @error('riders') aria-invalid="true" aria-describedby="riders-error" @enderror required>
+                            <button type="button" data-step="1" aria-label="One rider more">+</button>
+                        </div>
+                        <div class="hint" id="riders-hint">One ATV per rider.</div>
                         @error('riders')<div class="error" id="riders-error">{{ $message }}</div>@enderror
                     </div>
                 </div>
 
-                <div class="field">
-                    <label id="slot-label">Time slot</label>
-                    <div class="slots" role="radiogroup" aria-labelledby="slot-label" id="slots" @error('time_slot') aria-invalid="true" aria-describedby="time_slot-error" @enderror>
+                <fieldset class="field">
+                    <legend>Departure time</legend>
+                    <div class="slots" id="slots" @error('time_slot') aria-invalid="true" aria-describedby="time_slot-error" @enderror>
                         @foreach (config('atv.time_slots') as $slot)
                             <label class="slot">
                                 <input type="radio" name="time_slot" value="{{ $slot }}" @checked(old('time_slot') === $slot)>
-                                <span>{{ \Illuminate\Support\Carbon::createFromFormat('H:i', $slot)->format('g:i A') }}<em data-left aria-live="polite"></em></span>
+                                <span>{{ \Illuminate\Support\Carbon::createFromFormat('H:i', $slot)->format('g:i A') }}<em data-left></em></span>
                             </label>
                         @endforeach
                     </div>
+                    <p class="sr-only" aria-live="polite" id="slot-status"></p>
                     @error('time_slot')<div class="error" id="time_slot-error">{{ $message }}</div>@enderror
-                </div>
+                </fieldset>
 
-                <h3 style="margin-top:28px">2. Your details</h3>
+                </div>
+                <div class="form-step">
+                <h2 class="step-title"><span>2</span>Your details</h2>
                 <div class="field">
                     <label for="customer_name">Full name</label>
                     <input type="text" name="customer_name" id="customer_name" @error('customer_name') aria-invalid="true" aria-describedby="customer_name-error" @enderror value="{{ old('customer_name') }}" autocomplete="name"
@@ -85,21 +93,22 @@
                 </div>
                 <div class="field">
                     <label class="check"><input type="checkbox" name="agree" value="1" @checked(old('agree')) @error('agree') aria-invalid="true" aria-describedby="agree-error" @enderror>
-                        I agree to follow the guide's safety instructions, wear the provided safety gear, and accept the booking terms.</label>
+                        <span>I'll follow the guide's safety instructions and wear the helmet and gloves provided.</span></label>
                     @error('agree')<div class="error" id="agree-error">{{ $message }}</div>@enderror
+                </div>
                 </div>
             </div></div>
 
-            <aside class="card sticky"><div class="card-body">
-                <h3>Booking summary</h3>
+            <aside class="card summary-card sticky"><div class="card-body">
+                <h3>Your booking</h3>
                 <div class="summary-line"><span class="muted">Package</span><strong id="s-package">—</strong></div>
                 <div class="summary-line"><span class="muted">Duration</span><span id="s-duration">—</span></div>
                 <div class="summary-line"><span class="muted">Date</span><span id="s-date">—</span></div>
-                <div class="summary-line"><span class="muted">Time</span><span id="s-time">Choose a slot</span></div>
+                <div class="summary-line"><span class="muted">Time</span><span id="s-time">Not chosen yet</span></div>
                 <div class="summary-line"><span class="muted">Riders</span><span id="s-riders">—</span></div>
                 <div class="summary-total"><span>Total</span><span id="s-total">—</span></div>
-                <button type="submit" class="btn btn-primary btn-block" style="margin-top:18px">Continue to payment</button>
-                <p class="muted small" style="margin-bottom:0">Your slot is held for {{ config('atv.hold_minutes') }} minutes while you pay.</p>
+                <button type="submit" class="btn btn-hivis btn-block" style="margin-top:20px">Continue to payment</button>
+                <p class="small muted" style="margin:12px 0 0">We hold your ATVs for {{ config('atv.hold_minutes') }} minutes while you pay.</p>
             </div></aside>
         </div>
     </form>
@@ -128,13 +137,16 @@
         const opt = pkg.selectedOptions[0];
         const max = parseInt(opt.dataset.max, 10);
         riders.max = max;
-        $('riders-hint').textContent = `One ATV per rider. Max ${max} riders for this package.`;
         const n = Math.max(1, Math.min(parseInt(riders.value || '1', 10), max));
+        $('riders-hint').textContent = `One ATV per rider, up to ${max} riders on this ride.`;
+        if (riders.value !== '' && +riders.value !== n) riders.value = n;
+        form.querySelector('[data-step="-1"]').setAttribute('aria-disabled', n <= 1);
+        form.querySelector('[data-step="1"]').setAttribute('aria-disabled', n >= max);
         const checked = slotInputs.find(i => i.checked);
         $('s-package').textContent = opt.dataset.name;
         $('s-duration').textContent = opt.dataset.duration;
         $('s-date').textContent = fmtDate(date.value);
-        $('s-time').textContent = checked ? checked.nextElementSibling.firstChild.textContent.trim() : 'Choose a slot';
+        $('s-time').textContent = checked ? checked.nextElementSibling.firstChild.textContent.trim() : 'Not chosen yet';
         $('s-riders').textContent = riders.value ? n : '—';
         $('s-total').textContent = currency + ' ' + (parseFloat(opt.dataset.price) * n).toLocaleString('en-MY', {minimumFractionDigits: 2});
         updateSlotStates();
@@ -163,12 +175,20 @@
             const json = await res.json();
             slotsLeft = json.slots;
             closed = json.closed || [];
+            const open = Object.entries(slotsLeft).filter(([k, v]) => v > 0 && !closed.includes(k)).length;
+            $('slot-status').textContent = `${open} of ${Object.keys(slotsLeft).length} departure times available.`;
         } catch (e) {
             slotsLeft = {}; closed = [];
         }
         refreshSummary();
     }
 
+    form.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.getAttribute('aria-disabled') === 'true') return;
+        const max = parseInt(riders.max, 10);
+        riders.value = Math.max(1, Math.min(max, parseInt(riders.value || '1', 10) + parseInt(btn.dataset.step, 10)));
+        refreshSummary();
+    }));
     pkg.addEventListener('change', refreshSummary);
     riders.addEventListener('input', refreshSummary);
     slotInputs.forEach(i => i.addEventListener('change', refreshSummary));

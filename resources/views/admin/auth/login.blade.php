@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Staff Login · {{ config('app.name') }}</title>
+    @include('partials.fonts')
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body style="display:grid;place-items:center;min-height:100vh;background:var(--brand)">
+<body class="login-page">
 <div class="card" style="width:100%;max-width:400px;margin:20px"><div class="card-body">
-    <a href="{{ route('home') }}" class="logo" style="color:var(--brand);margin-bottom:16px"><span class="logo-mark" style="color:#fff">ATV</span> {{ config('app.name') }}</a>
-    <h1 style="font-size:1.4rem">Staff login</h1>
+    <a href="{{ route('home') }}" class="logo" style="color:var(--ink);margin-bottom:20px">@include('partials.logo-mark') {{ config('app.name') }}</a>
+    <h1 style="font-size:2rem">Staff login</h1>
     <form method="POST" action="{{ route('admin.login.submit') }}">
         @csrf
         <div class="field">

@@ -1,7 +1,5 @@
 # ATV Booking System
 
-**Live demo:** https://atv-booking-system.onrender.com (free hosting: the first load after a quiet period can take ~30–50 seconds)
-
 An online booking system for an ATV adventure park in Rinching, Semenyih, built with **Laravel 13** and **PostgreSQL**.
 
 Customers pick a ride package, date, time slot and number of riders, pay online (demo payment), and get a booking reference. Park staff manage bookings and packages in an admin panel.

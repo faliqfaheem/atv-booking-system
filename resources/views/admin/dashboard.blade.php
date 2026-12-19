@@ -26,7 +26,7 @@
     </div></div>
 
     <div class="card"><div class="card-body">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Latest bookings</h3><a href="{{ route('admin.bookings.index') }}" class="small">View all</a></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">Latest bookings</h3><a href="{{ route('admin.bookings.index') }}" class="small">View all</a></div>
         <div class="table-wrap"><table>
             <tbody>
             @forelse ($recent as $booking)

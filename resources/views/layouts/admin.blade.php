@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>@yield('title', 'Admin') · {{ config('app.name') }}</title>
+    @include('partials.fonts')
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 <div class="admin-shell">
     <aside class="sidebar">
-        <a href="{{ route('admin.dashboard') }}" class="logo"><span class="logo-mark">ATV</span> Admin</a>
+        <a href="{{ route('admin.dashboard') }}" class="logo">@include('partials.logo-mark') Park admin</a>
         <a href="{{ route('admin.dashboard') }}" @class(['link', 'active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
         <a href="{{ route('admin.bookings.index') }}" @class(['link', 'active' => request()->routeIs('admin.bookings.*')])>Bookings</a>
         <a href="{{ route('admin.packages.index') }}" @class(['link', 'active' => request()->routeIs('admin.packages.*')])>Packages</a>

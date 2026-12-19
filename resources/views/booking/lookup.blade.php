@@ -5,8 +5,8 @@
 <section class="section">
 <div class="container" style="max-width:480px">
     <div class="card"><div class="card-body">
-        <h1 style="font-size:1.6rem">Find my booking</h1>
-        <p class="muted">Enter the reference from your confirmation and the email you booked with.</p>
+        <h1 style="font-size:2.2rem">Find my booking</h1>
+        <p class="muted">Enter your booking reference and the email you booked with.</p>
         <form method="POST" action="{{ route('booking.lookup.submit') }}">
             @csrf
             <div class="field">
