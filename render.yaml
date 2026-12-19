@@ -1,0 +1,37 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+# The database is hosted on Neon (free Postgres). Paste its connection string into DB_URL.
+services:
+  - type: web
+    name: atv-booking-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: ATV Booking System
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false   # run `php artisan key:generate --show` locally and paste the value
+      - key: APP_URL
+        sync: false   # e.g. https://atv-booking-system.onrender.com
+      - key: APP_TIMEZONE
+        value: Asia/Kuala_Lumpur
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false   # Neon connection string, ends with ?sslmode=require
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false   # choose a strong password; only used the first time the admin is created
