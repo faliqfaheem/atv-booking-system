@@ -7,7 +7,6 @@ Live site: https://atv-booking-system.onrender.com
 - Laravel 13, PHP 8.3+ (Herd on Windows uses PHP 8.4, which is fine)
 - PostgreSQL on Neon in production; SQLite for local development
 - Blade templates + plain CSS + vanilla JS, served straight from `public/`. **No Vite/npm build step**, so keep it that way
-  (`vite.config.ts` is an unused Laravel default)
 - Docker image (`Dockerfile`, `docker/entrypoint.sh`) deployed to Render (free plan, Singapore)
 
 ## Run locally (Windows + Laravel Herd)
