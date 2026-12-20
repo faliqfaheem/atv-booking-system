@@ -181,13 +181,19 @@ class Booking extends Model
      * Masked contact details for the public demo admin, which must not see real visitors' data.
      */
 
-    /** "Priya Ramasamy" → "Priya R." */
+    /** "Priya Ramasamy" → "Priya R."; the initial is the first letter of the last word that has one ("Ali (Abu)" → "Ali A."). */
     public function maskedName(): string
     {
-        $parts = preg_split('/\s+/', trim($this->customer_name)) ?: [''];
+        $parts = preg_split('/\s+/u', trim($this->customer_name)) ?: [''];
         $first = array_shift($parts);
 
-        return $parts ? $first.' '.mb_strtoupper(mb_substr(end($parts), 0, 1)).'.' : $first;
+        foreach (array_reverse($parts) as $part) {
+            if (preg_match('/\p{L}/u', $part, $letter)) {
+                return $first.' '.mb_strtoupper($letter[0]).'.';
+            }
+        }
+
+        return $first;
     }
 
     /** "priya@gmail.com" → "p•••@g•••.com" */

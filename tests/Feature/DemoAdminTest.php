@@ -72,6 +72,22 @@ class DemoAdminTest extends TestCase
         $this->actingAs($demo)->get('/admin/packages/create')->assertOk();
     }
 
+    public function test_masked_names_use_a_letter_for_the_initial(): void
+    {
+        $cases = [
+            'Priya Ramasamy' => 'Priya R.',
+            'Test (demo booking)' => 'Test B.',
+            'Ali (Abu)' => 'Ali A.',
+            'Jason Tan 123' => 'Jason T.',
+            'Madonna' => 'Madonna',
+            '  Siti   nurhaliza ' => 'Siti N.',
+        ];
+
+        foreach ($cases as $name => $masked) {
+            $this->assertSame($masked, (new Booking(['customer_name' => $name]))->maskedName(), $name);
+        }
+    }
+
     public function test_demo_can_only_search_by_reference(): void
     {
         $booking = $this->booking();
