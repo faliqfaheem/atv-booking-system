@@ -1,0 +1,14 @@
+/* Data tables and pagination (admin) */
+.table-wrap{overflow-x:auto;position:relative} /* contains .sr-only header text */
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.85rem;font-weight:600;color:var(--muted);background:var(--head)}
+td{transition:background .15s}
+tbody tr:hover td{background:var(--grey-bg)}
+td.empty{text-align:center;padding:32px}
+td.actions{display:flex;gap:6px}
+
+.pagination{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.pagination a,.pagination span{padding:9px 13px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;background:var(--surface);font-size:.95rem}
+.pagination .current{background:var(--oxblood);color:var(--cream);border-color:var(--oxblood)}
+.pagination .disabled{color:var(--muted)}

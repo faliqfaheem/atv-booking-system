@@ -1,0 +1,17 @@
+/* Print (mainly the booking ticket): switch every scope to light ink-saving tokens,
+   drop chrome and interactive bits, and make sure nothing is left hidden by scroll-reveal. */
+@media print{
+  :root,.sidebar,.summary-card,.ticket-head{
+    --bg:#fff;--bg-2:#fff;--surface:#fff;--surface-2:#fff;--head:#eee;
+    --line:#bbb;--line-strong:#555;--text:#111;--muted:#444;--red-hi:#5c0e0d;--cream:#111;
+    --green:#2f5e3a;--green-bg:#fff;--amber:#6b4e0e;--amber-bg:#fff;--danger:#8a1d16;--danger-bg:#fff;
+    --blue:#284a6b;--blue-bg:#fff;--grey:#4a4744;--grey-bg:#fff;
+  }
+  .site-header,.site-footer,.scroll-progress,.to-top,.skip-link,.marquee,.hero-ghost,.btn,form,.success-dialog{display:none!important}
+  body,.card,.summary-card,.ticket-head,.hero{background:#fff!important;color:#111;box-shadow:none}
+  .hero,.hero *{color:#111!important}
+  .badge,.alert{border:1px solid currentColor}
+  [data-reveal]{opacity:1!important;animation:none!important;translate:none!important}
+  .ticket-head{border-color:#111}
+  a{color:#111}
+}

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
 use App\Models\Package;
 use App\Services\Availability;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class BookingController extends Controller
 {
@@ -42,37 +42,10 @@ class BookingController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreBookingRequest $request)
     {
-        // Look up the package without trusting the input (it may be junk or an array);
-        // its rider limit feeds the rules below. Validation reports a bad package.
-        $rawId = $request->input('package_id');
-        $package = is_scalar($rawId) && ctype_digit((string) $rawId)
-            ? Package::active()->find((int) $rawId)
-            : null;
-
-        $data = $request->validate([
-            'package_id' => ['bail', 'required', 'integer', 'min:1', Rule::exists('packages', 'id')->where('is_active', true)],
-            'booking_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today',
-                'before_or_equal:'.now()->addDays(config('atv.max_days_ahead'))->toDateString()],
-            'time_slot' => ['required', Rule::in(config('atv.time_slots'))],
-            'riders' => ['required', 'integer', 'min:1', 'max:'.($package?->max_riders ?? config('atv.units_per_slot'))],
-            'customer_name' => ['required', 'string', 'max:100'],
-            'customer_email' => ['required', 'email', 'max:150'],
-            'customer_phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s()]{7,30}$/'],
-            'notes' => ['nullable', 'string', 'max:500'],
-            'agree' => ['accepted'],
-        ], [
-            'agree.accepted' => 'Please accept the safety rules and booking terms.',
-            'customer_phone.regex' => 'Please enter a valid phone number.',
-            'time_slot.required' => 'Please choose a time slot.',
-        ], [
-            'customer_name' => 'name',
-            'customer_email' => 'email',
-            'customer_phone' => 'phone number',
-            'booking_date' => 'date',
-            'riders' => 'number of riders',
-        ]);
+        $data = $request->validated();
+        $package = $request->package();
 
         if ($this->availability->isClosed($data['booking_date'], $data['time_slot'])) {
             return back()->withInput()->withErrors([
@@ -82,25 +55,25 @@ class BookingController extends Controller
 
         // Lock per date+slot so two people can't grab the last ATVs at once.
         $booking = $this->availability->withSlotLock($data['booking_date'], $data['time_slot'], function () use ($data, $package) {
-                $left = $this->availability->unitsLeft($data['booking_date'], $data['time_slot']);
+            $left = $this->availability->unitsLeft($data['booking_date'], $data['time_slot']);
 
-                if ($data['riders'] > $left) {
-                    return null;
-                }
+            if ($data['riders'] > $left) {
+                return null;
+            }
 
-                return Booking::create([
-                    'package_id' => $package->id,
-                    'customer_name' => $data['customer_name'],
-                    'customer_email' => strtolower($data['customer_email']),
-                    'customer_phone' => $data['customer_phone'],
-                    'booking_date' => $data['booking_date'],
-                    'time_slot' => $data['time_slot'],
-                    'riders' => $data['riders'],
-                    'total_amount' => $package->price * $data['riders'],
-                    'notes' => $data['notes'] ?? null,
-                    'status' => 'pending',
-                    'payment_status' => 'unpaid',
-                ]);
+            return Booking::create([
+                'package_id' => $package->id,
+                'customer_name' => $data['customer_name'],
+                'customer_email' => strtolower($data['customer_email']),
+                'customer_phone' => $data['customer_phone'],
+                'booking_date' => $data['booking_date'],
+                'time_slot' => $data['time_slot'],
+                'riders' => $data['riders'],
+                'total_amount' => $package->price * $data['riders'],
+                'notes' => $data['notes'] ?? null,
+                'status' => 'pending',
+                'payment_status' => 'unpaid',
+            ]);
         });
 
         if ($booking === Availability::BUSY) {

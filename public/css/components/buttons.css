@@ -1,0 +1,24 @@
+/* Buttons: oxblood = primary action; outline = secondary; sharp corners like a machine plate */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:0;border:2px solid transparent;font:600 .98rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s,transform .15s;min-height:48px}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .15s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--red);color:var(--cream);border-color:var(--red-edge)}
+.btn-primary:hover{background:var(--red-2);color:var(--cream);border-color:var(--red-hi)}
+.btn-dark{background:var(--text);color:var(--bg)}
+.btn-dark:hover{background:var(--muted);color:var(--bg)}
+.btn-outline{background:transparent;border-color:var(--line-strong);color:var(--text)}
+.btn-outline:hover{border-color:var(--text);color:var(--text)}
+.btn-ghost-light{background:transparent;border-color:rgba(234,232,223,.45);color:var(--cream)}
+.btn-ghost-light:hover{border-color:var(--cream);color:var(--cream);background:rgba(234,232,223,.06)}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn-danger:hover{background:var(--danger-bg);color:var(--danger)}
+.btn-sm{padding:6px 14px;font-size:.85rem;min-height:44px}
+.btn-block{width:100%}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Shine sweep + press feedback */
+.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(234,232,223,.26) 50%,transparent 70%);transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){
+  .btn-primary:hover::after{transform:translateX(120%);transition:transform .7s var(--ease-out)}
+  .btn:active{transform:translateY(1px) scale(.97)}
+}

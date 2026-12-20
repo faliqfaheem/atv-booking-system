@@ -1,0 +1,17 @@
+/* Reset and element defaults */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:88px}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--red-hi);text-underline-offset:3px}
+a:hover{color:var(--text)}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0 0 .45em;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4vw,2.8rem)}
+h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+h3,.h3{font-size:1.3rem;font-weight:600}
+p{margin:0 0 1em}
+[hidden]{display:none!important} /* beat component display rules (e.g. .btn) */
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:560px){body{font-size:1rem}}

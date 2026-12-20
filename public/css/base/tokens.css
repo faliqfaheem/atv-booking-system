@@ -1,0 +1,43 @@
+/* Design tokens. The only place colours, fonts and radii are defined.
+   Look: night ride. Near-black, oxblood glow, squared "machine-plate" display type.
+   Palette: black #000000, charcoal #5a5653, warm grey #948f8a, oxblood #5c0e0d, cream #eae8df, surround #302f2e.
+   Dark is the default (public site). Admin pages put .theme-light on <body>;
+   .sidebar, .summary-card and .ticket-head always stay dark.
+   Ratios are WCAG contrast against the darkest/card surfaces. */
+:root,.sidebar,.summary-card,.ticket-head{
+  color-scheme:dark;
+  --bg:#000;--bg-2:#121110;
+  --surface:#252423;--surface-2:#302f2e;--head:#302f2e;
+  --line:#3d3b39;--line-strong:#948f8a;          /* warm grey borders: 4.8:1 on card, 4.2:1 on #302f2e */
+  --text:#eae8df;--muted:#a8a39d;                /* cream; lifted warm grey 8.4:1 black, 6.2:1 card, 5.3:1 #302f2e */
+  --red:#5c0e0d;--red-2:#7a1a17;                 /* oxblood fills; cream text 11.2:1 / 8.6:1 on hover */
+  --red-edge:#8a211d;                            /* lighter oxblood for decorative edges */
+  --red-hi:#d9706a;                              /* oxblood tint for text/indicators: 6.5:1 black, 4.8:1 card */
+  --focus:#eae8df;
+  --green:#9fd3a8;--green-bg:rgba(110,170,120,.14);
+  --amber:#e3c07a;--amber-bg:rgba(200,160,80,.13);
+  --danger:#f0948a;--danger-bg:rgba(122,26,23,.32);
+  --blue:#a9c4e6;--blue-bg:rgba(110,140,180,.15);
+  --grey:#d6d2cb;--grey-bg:rgba(234,232,223,.08);
+}
+:root{
+  /* Raw palette (semantic tokens above build on these values) */
+  --cream:#eae8df;--oxblood:#5c0e0d;--charcoal:#5a5653;--warm-grey:#948f8a;
+  --r:2px;--r-lg:4px;
+  --display:"Chakra Petch","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cut:14px; /* chamfered corner size */
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-spring:cubic-bezier(.3,1.6,.5,1);
+}
+.theme-light{
+  color-scheme:light;
+  --bg:#eae8df;--bg-2:#f6f5f0;
+  --surface:#f6f5f0;--surface-2:#fbfaf6;--head:#e2dfd5;
+  --line:#d3cfc4;--line-strong:#5a5653;          /* charcoal borders 7:1 */
+  --text:#000;--muted:#5a5653;                   /* charcoal 5.9:1 on cream, 5.45:1 on table head */
+  --red-hi:#5c0e0d;                              /* oxblood text 11.2:1 on cream */
+  --focus:#000;
+  --green:#2f5e3a;--green-bg:#dfe6d8;--amber:#6b4e0e;--amber-bg:#efe3c4;
+  --danger:#8a1d16;--danger-bg:#f1dcd6;--blue:#284a6b;--blue-bg:#dde4ea;--grey:#4a4744;--grey-bg:#e2dfd5;
+}

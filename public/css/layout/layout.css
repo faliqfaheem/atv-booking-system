@@ -1,0 +1,24 @@
+/* Page layout: container, sections, grids */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.container-sm{max-width:480px}
+.container-md{max-width:760px}
+.section{padding:64px 0}
+.section-tight{padding-top:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.section-head p{margin:0;max-width:40rem}
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.layout-2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.sticky{position:sticky;top:92px}
+
+@media (max-width:860px){
+  .layout-2,.grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .sticky{position:static}
+  .grid>*{min-width:0} /* one column: wide tables scroll inside their card instead of widening the page */
+}
+@media (max-width:560px){
+  .container{padding:0 18px}
+  .grid-4{grid-template-columns:1fr}
+}

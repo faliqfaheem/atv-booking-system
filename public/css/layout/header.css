@@ -1,0 +1,53 @@
+/* Logo and skip link (every page), plus the public site header: nav, scroll progress, back-to-top.
+   Sticky header turns to glass once scrolled and hides on scroll down (js/app.js). */
+.skip-link{position:absolute;left:12px;top:-200px;z-index:20;padding:12px 18px;background:var(--cream);color:#000;font-weight:600;text-decoration:none}
+.skip-link:focus{top:12px;color:#000}
+main[tabindex="-1"]:focus{outline:none} /* skip-link target: focus moves here, no ring around the whole page */
+
+.site-header{background:rgba(0,0,0,.92);color:var(--text);position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);
+  transition:transform .35s var(--ease-out),background-color .25s,border-color .25s,box-shadow .25s}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.site-header.is-scrolled{background:rgba(0,0,0,.74);border-bottom-color:var(--red-edge);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .site-header.is-scrolled{-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+}
+.site-header.is-hidden{transform:translateY(-100%)}
+
+.logo{color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.02em;text-transform:uppercase}
+.logo:hover{color:var(--cream)}
+.logo-accent{color:var(--red-hi)}
+.logo-mark{width:34px;height:34px;flex:none}
+
+.nav{display:flex;gap:6px;align-items:center}
+.nav a:not(.btn){position:relative;color:#d9d6cc;text-decoration:none;padding:8px 12px;font:600 .95rem var(--display);letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+.nav a:not(.btn):hover{color:var(--cream)}
+.nav a.active{color:var(--cream)}
+.nav a:not(.btn)::after{content:"";position:absolute;left:12px;bottom:4px;width:26px;height:3px;background:var(--red-hi);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
+.nav a:not(.btn):hover::after,.nav a.active::after{transform:none}
+.nav .btn{margin-left:10px}
+
+/* Scroll progress + back to top */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10;background:linear-gradient(90deg,var(--red-edge),var(--red-hi));transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+.to-top{display:none}
+.js .to-top{position:fixed;right:20px;bottom:20px;z-index:9;display:grid;place-items:center;width:48px;height:48px;background:var(--surface);color:var(--cream);border:1.5px solid var(--red-hi);box-shadow:0 8px 24px rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .15s}
+.js .to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.js .to-top:hover{background:var(--red);color:var(--cream)}
+.to-top svg{width:22px;height:22px}
+
+@media (max-width:560px){
+  .site-header .container{height:62px}
+  .logo{font-size:1.05rem;gap:8px}
+  .logo-mark{width:28px;height:28px}
+  .nav a.hide-sm,.hide-xs{display:none}
+  .nav{gap:0}
+  .nav a:not(.btn){padding:8px;font-size:.85rem;letter-spacing:.04em;white-space:nowrap}
+  .nav .btn-sm{padding:6px 10px;margin-left:4px;letter-spacing:.04em}
+}
+/* Narrow phones: keep "Book a ride" on one line instead of wrapping to three */
+@media (max-width:400px){
+  .site-header .container{gap:8px}
+  .nav .btn-sm{white-space:nowrap}
+}
+/* 320-359px: shorten the logo to "ATV" so the nav fits (the link keeps its full aria-label) */
+@media (max-width:359px){.hide-xxs{display:none}}

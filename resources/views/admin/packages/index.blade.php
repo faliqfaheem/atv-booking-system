@@ -3,13 +3,13 @@
 
 @section('content')
 <div class="section-head">
-    <h1 style="margin:0">Packages</h1>
+    <h1 class="mb-0">Packages</h1>
     <a href="{{ route('admin.packages.create') }}" class="btn btn-primary">+ New package</a>
 </div>
 
-<div class="card table-wrap">
+<div class="card table-wrap" tabindex="0" role="region" aria-label="Packages">
     <table>
-        <thead><tr><th>Name</th><th>Difficulty</th><th>Duration</th><th>Price / rider</th><th>Max riders</th><th>Bookings</th><th>Visible</th><th></th></tr></thead>
+        <thead><tr><th scope="col">Name</th><th scope="col">Difficulty</th><th scope="col">Duration</th><th scope="col">Price / rider</th><th scope="col">Max riders</th><th scope="col">Bookings</th><th scope="col">Visible</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>
         @forelse ($packages as $package)
             <tr>
@@ -20,17 +20,17 @@
                 <td>{{ $package->max_riders }}</td>
                 <td>{{ $package->bookings_count }}</td>
                 <td>@if ($package->is_active)<span class="badge badge-green">Active</span>@else<span class="badge badge-grey">Hidden</span>@endif</td>
-                <td style="display:flex;gap:6px">
-                    <a href="{{ route('admin.packages.edit', $package) }}" class="btn btn-outline btn-sm">Edit</a>
+                <td class="actions">
+                    <a href="{{ route('admin.packages.edit', $package) }}" class="btn btn-outline btn-sm" aria-label="Edit {{ $package->name }}">Edit</a>
                     <form method="POST" action="{{ route('admin.packages.destroy', $package) }}"
-                          onsubmit="return confirm('{{ $package->bookings_count ? 'This package has bookings, so it will be hidden instead of deleted. Continue?' : 'Delete this package?' }}')">
+                          data-confirm="{{ $package->bookings_count ? 'This package has bookings, so it will be hidden instead of deleted. Continue?' : 'Delete this package?' }}">
                         @csrf @method('DELETE')
-                        <button class="btn btn-danger btn-sm">{{ $package->bookings_count ? 'Hide' : 'Delete' }}</button>
+                        <button type="submit" class="btn btn-danger btn-sm" aria-label="{{ $package->bookings_count ? 'Hide' : 'Delete' }} {{ $package->name }}">{{ $package->bookings_count ? 'Hide' : 'Delete' }}</button>
                     </form>
                 </td>
             </tr>
         @empty
-            <tr><td colspan="8" class="muted" style="text-align:center;padding:32px">No packages yet.</td></tr>
+            <tr><td colspan="8" class="muted empty">No packages yet.</td></tr>
         @endforelse
         </tbody>
     </table>

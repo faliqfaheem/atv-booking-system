@@ -4,7 +4,7 @@
 @section('content')
 <h1>Bookings</h1>
 
-<form method="GET" class="filters">
+<form method="GET" class="filters" role="search" aria-label="Filter bookings">
     <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Search reference, name, email, phone" aria-label="Search">
     <select name="status" aria-label="Status">
         <option value="">All statuses</option>
@@ -19,27 +19,27 @@
         @endforeach
     </select>
     <input type="date" name="date" value="{{ $filters['date'] ?? '' }}" aria-label="Ride date">
-    <button class="btn btn-dark btn-sm">Filter</button>
+    <button type="submit" class="btn btn-dark btn-sm">Filter</button>
     @if (array_filter($filters))<a href="{{ route('admin.bookings.index') }}" class="btn btn-outline btn-sm">Clear</a>@endif
 </form>
 
-<div class="card table-wrap">
+<div class="card table-wrap" tabindex="0" role="region" aria-label="Bookings">
     <table>
-        <thead><tr><th>Reference</th><th>Customer</th><th>Package</th><th>Ride date</th><th>Riders</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Package</th><th scope="col">Ride date</th><th scope="col">Riders</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>
         @forelse ($bookings as $booking)
             <tr>
                 <td class="mono">{{ $booking->reference }}</td>
                 <td>{{ $booking->customer_name }}<div class="muted small">{{ $booking->customer_phone }}</div></td>
                 <td>{{ $booking->package->name }}</td>
-                <td>{{ $booking->booking_date->format('j M Y') }}<div class="muted small">{{ \Illuminate\Support\Carbon::createFromFormat('H:i', $booking->time_slot)->format('g:i A') }}</div></td>
+                <td>{{ $booking->booking_date->format('j M Y') }}<div class="muted small">{{ $booking->timeLabel() }}</div></td>
                 <td>{{ $booking->riders }}</td>
                 <td>{{ config('atv.currency') }} {{ number_format($booking->total_amount, 2) }}</td>
-                <td>@include('admin._badges')</td>
-                <td><a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-outline btn-sm">View</a></td>
+                <td><x-booking.status-badges :booking="$booking" /></td>
+                <td><a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-outline btn-sm" aria-label="View booking {{ $booking->reference }}">View</a></td>
             </tr>
         @empty
-            <tr><td colspan="8" class="muted" style="text-align:center;padding:32px">No bookings match these filters.</td></tr>
+            <tr><td colspan="8" class="muted empty">No bookings match these filters.</td></tr>
         @endforelse
         </tbody>
     </table>
@@ -47,9 +47,9 @@
 
 @if ($bookings->hasPages())
 <nav class="pagination" aria-label="Pagination">
-    @if ($bookings->onFirstPage())<span class="disabled">‹ Prev</span>@else<a href="{{ $bookings->previousPageUrl() }}">‹ Prev</a>@endif
-    <span class="current">Page {{ $bookings->currentPage() }} of {{ $bookings->lastPage() }}</span>
-    @if ($bookings->hasMorePages())<a href="{{ $bookings->nextPageUrl() }}">Next ›</a>@else<span class="disabled">Next ›</span>@endif
+    @if ($bookings->onFirstPage())<span class="disabled">‹ Prev</span>@else<a href="{{ $bookings->previousPageUrl() }}" rel="prev">‹ Prev</a>@endif
+    <span class="current" aria-current="page">Page {{ $bookings->currentPage() }} of {{ $bookings->lastPage() }}</span>
+    @if ($bookings->hasMorePages())<a href="{{ $bookings->nextPageUrl() }}" rel="next">Next ›</a>@else<span class="disabled">Next ›</span>@endif
 </nav>
 @endif
 @endsection

@@ -1,0 +1,13 @@
+/* Alerts, notes and status badges */
+.alert{padding:13px 16px;border-radius:var(--r);margin:18px 0;font-weight:500;border-left:4px solid currentColor}
+.alert-success{background:var(--green-bg);color:var(--green)}
+.alert-error{background:var(--danger-bg);color:var(--danger)}
+.demo-note{background:var(--amber-bg);color:var(--amber);border-left:4px solid currentColor;border-radius:var(--r);padding:12px 14px;font-size:.95rem;margin-bottom:20px}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:2px;font-size:.8rem;font-weight:600}
+.badge::first-letter{text-transform:uppercase}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}
+.badge-red{background:var(--danger-bg);color:var(--danger)}
+.badge-blue{background:var(--blue-bg);color:var(--blue)}
+.badge-grey{background:var(--grey-bg);color:var(--grey)}

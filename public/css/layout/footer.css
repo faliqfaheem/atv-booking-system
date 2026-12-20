@@ -1,0 +1,10 @@
+/* Site footer */
+.site-footer{background:#0a0a0a;color:var(--muted);padding:44px 0;margin-top:64px;font-size:.95rem;border-top:1px solid var(--line);position:relative}
+.site-footer::before{content:"";position:absolute;top:-1px;left:0;width:22%;height:3px;background:var(--red-edge)}
+.site-footer a{color:var(--cream)}
+.site-footer a:hover{color:var(--red-hi)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.footer-grid strong{display:block;color:var(--cream);font-family:var(--display);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.footer-grid p{margin:0}
+
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr}}

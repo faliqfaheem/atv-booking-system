@@ -1,0 +1,11 @@
+/* Booking step indicator (1 Ride and time / 2 Your details / 3 Payment) */
+.progress-steps{list-style:none;margin:10px 0 28px;padding:0;display:flex;gap:10px}
+.progress-steps li{flex:1;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:3px solid var(--line);color:var(--muted);font:600 .9rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;transition:color .3s,border-color .3s}
+.progress-steps span{display:grid;place-items:center;flex:none;width:28px;height:28px;border:1.5px solid var(--line-strong);font-size:.85rem;transition:background .3s,border-color .3s,color .3s}
+.progress-steps li.is-done{color:var(--text);border-color:var(--red-2)}
+.progress-steps li[aria-current]{color:var(--text);border-color:var(--red-hi)}
+.progress-steps li[aria-current] span,.progress-steps li.is-done span{background:var(--red);border-color:var(--red-hi);color:var(--cream)}
+
+@media (max-width:560px){
+  .progress-steps li{font-size:.75rem;letter-spacing:.03em;gap:6px}
+}

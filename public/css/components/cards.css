@@ -1,0 +1,28 @@
+/* Cards, booking summary, ticket, key/value lists */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);color:var(--text)}
+.card-body{padding:28px}
+
+.summary-card{background:linear-gradient(165deg,#2a0d0c 0%,#252423 55%,#141312 100%);color:var(--text);border:1px solid var(--line);border-top:3px solid var(--red-edge)}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.summary-line>:last-child{text-align:right}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font-family:var(--display);font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.summary-total>span{display:inline-block}
+.summary-total>:last-child{color:var(--text)}
+
+/* Ticket (booking page) */
+.ticket-card{overflow:hidden}
+.ticket-head{background:radial-gradient(70% 140% at 100% 0%,rgba(122,26,23,.49),transparent 60%),linear-gradient(135deg,#121110,#2a0d0c);color:var(--text);padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--red-edge)}
+.ticket-ref{font-family:var(--display);font-size:2.4rem;font-weight:700;letter-spacing:.08em;color:var(--cream);line-height:1;margin:0}
+.ticket{border-top:2px dashed var(--line);padding-top:20px;margin-top:16px}
+
+dl.kv{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:0}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;font-weight:600}
+dl.kv dd.pre-line{white-space:pre-line;font-weight:400} /* free text, e.g. booking notes */
+
+@media (max-width:560px){
+  .card-body{padding:20px}
+  dl.kv{grid-template-columns:1fr;gap:2px}
+  dl.kv dd{margin-bottom:8px}
+  .ticket-ref{font-size:2rem}
+}

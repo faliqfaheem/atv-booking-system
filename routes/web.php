@@ -25,7 +25,8 @@ Route::post('/booking/{booking}/pay', [PaymentController::class, 'process'])->mi
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/login', [Admin\AuthController::class, 'showLogin'])->name('login');
-        Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.submit');
+        // Per-IP cap on top of the per-email lockout in AuthController (stops spraying many emails).
+        Route::post('/login', [Admin\AuthController::class, 'login'])->middleware('throttle:20,1')->name('login.submit');
     });
 
     Route::middleware(['auth', 'admin'])->group(function () {

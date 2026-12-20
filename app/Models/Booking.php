@@ -128,14 +128,52 @@ class Booking extends Model
             && $this->created_at->lt(now()->subMinutes(config('atv.hold_minutes')));
     }
 
+    /**
+     * Can the customer still cancel this booking themselves? Only before the ride day,
+     * and only while it's pending (within the hold) or confirmed.
+     */
+    public function isCancellableByCustomer(): bool
+    {
+        return in_array($this->status, ['pending', 'confirmed'])
+            && ! $this->isHoldExpired()
+            && $this->booking_date->gt(today());
+    }
+
+    /** Status to show people: a pending booking whose hold ran out reads as "expired". */
+    public function displayStatus(): string
+    {
+        return $this->isHoldExpired() ? 'expired' : $this->status;
+    }
+
     public function statusColor(): string
     {
-        return match ($this->status) {
+        return match ($this->displayStatus()) {
             'confirmed' => 'green',
             'completed' => 'blue',
             'cancelled' => 'red',
             'expired' => 'grey',
             default => 'amber',
         };
+    }
+
+    public function paymentStatusColor(): string
+    {
+        return match ($this->payment_status) {
+            'paid' => 'green',
+            'refunded' => 'blue',
+            default => 'grey',
+        };
+    }
+
+    /** Departure time for display, e.g. "10:30 AM". */
+    public function timeLabel(): string
+    {
+        return self::slotLabel($this->time_slot);
+    }
+
+    /** Format a config time slot ("14:00") for display ("2:00 PM"). */
+    public static function slotLabel(string $slot): string
+    {
+        return Carbon::createFromFormat('H:i', $slot)->format('g:i A');
     }
 }
