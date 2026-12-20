@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->seedAdmin();
+        $this->seedDemoAdmin();
 
         $packages = [
             [
@@ -69,5 +70,34 @@ class DatabaseSeeder extends Seeder
             $admin->is_admin = true;
             $admin->save();
         }
+    }
+
+    /**
+     * The public read-only demo admin. Its password is published on purpose, so it's exempt from
+     * the strong-password rule; BlockDemoWrites and masked customer details keep it harmless.
+     * Runs on every deploy: keeps the account in step with config, or removes it when disabled.
+     */
+    private function seedDemoAdmin(): void
+    {
+        $config = config('atv.demo_admin');
+
+        if (! $config['enabled']) {
+            User::where('is_demo', true)->delete();
+
+            return;
+        }
+
+        $demo = User::firstOrNew(['email' => $config['email']]);
+        if ($demo->exists && ! $demo->is_demo) {
+            $this->command?->warn("Demo admin not created: {$config['email']} is already a real account.");
+
+            return;
+        }
+
+        $demo->name = 'Demo viewer';
+        $demo->password = $config['password'];
+        $demo->is_admin = true;
+        $demo->is_demo = true;
+        $demo->save();
     }
 }

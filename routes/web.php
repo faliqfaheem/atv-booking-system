@@ -29,7 +29,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/login', [Admin\AuthController::class, 'login'])->middleware('throttle:20,1')->name('login.submit');
     });
 
-    Route::middleware(['auth', 'admin'])->group(function () {
+    Route::middleware(['auth', 'admin', 'demo.readonly'])->group(function () {
         Route::post('/logout', [Admin\AuthController::class, 'logout'])->name('logout');
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
         Route::get('/bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');

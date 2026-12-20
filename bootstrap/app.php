@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
+            'demo.readonly' => \App\Http\Middleware\BlockDemoWrites::class,
         ]);
         $middleware->web(append: [\App\Http\Middleware\SecurityHeaders::class]);
         // Unauthenticated users go to the admin login (the only login page).

@@ -32,7 +32,7 @@
             @forelse ($recent as $booking)
                 <tr>
                     <td><a href="{{ route('admin.bookings.show', $booking) }}" class="mono">{{ $booking->reference }}</a></td>
-                    <td>{{ $booking->customer_name }}</td>
+                    <td>{{ $isDemo ? $booking->maskedName() : $booking->customer_name }}</td>
                     <td>{{ $booking->booking_date->format('j M') }}</td>
                     <td><x-booking.status-badges :booking="$booking" /></td>
                 </tr>

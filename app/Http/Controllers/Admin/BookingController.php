@@ -25,8 +25,15 @@ class BookingController extends Controller
         Booking::expireStaleHolds();
 
         $bookings = Booking::with('package')
-            ->when($filters['q'] ?? null, function ($query, $q) {
+            ->when($filters['q'] ?? null, function ($query, $q) use ($request) {
                 $like = '%'.mb_strtolower($q).'%';
+                // The demo viewer sees masked contact details, so it may only search by reference
+                // (searching a full email or phone would reveal whether that person booked).
+                if ($request->user()->is_demo) {
+                    $query->whereRaw('LOWER(reference) LIKE ?', [$like]);
+
+                    return;
+                }
                 $query->where(function ($w) use ($like) {
                     $w->whereRaw('LOWER(reference) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(customer_name) LIKE ?', [$like])

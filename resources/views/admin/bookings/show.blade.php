@@ -9,15 +9,21 @@
     <section class="card" aria-labelledby="details-title"><div class="card-body">
         <h2 class="h3" id="details-title">Booking details</h2>
         <dl class="kv">
-            <dt>Customer</dt><dd>{{ $booking->customer_name }}</dd>
-            <dt>Email</dt><dd><a href="mailto:{{ $booking->customer_email }}">{{ $booking->customer_email }}</a></dd>
-            <dt>Phone</dt><dd>{{ $booking->customer_phone }}</dd>
+            @if ($isDemo)
+                <dt>Customer</dt><dd>{{ $booking->maskedName() }}</dd>
+                <dt>Email</dt><dd>{{ $booking->maskedEmail() }}</dd>
+                <dt>Phone</dt><dd>{{ $booking->maskedPhone() }}</dd>
+            @else
+                <dt>Customer</dt><dd>{{ $booking->customer_name }}</dd>
+                <dt>Email</dt><dd><a href="mailto:{{ $booking->customer_email }}">{{ $booking->customer_email }}</a></dd>
+                <dt>Phone</dt><dd>{{ $booking->customer_phone }}</dd>
+            @endif
             <dt>Package</dt><dd>{{ $booking->package->name }} ({{ $booking->package->durationLabel() }})</dd>
             <dt>Ride date</dt><dd>{{ $booking->booking_date->format('l, j F Y') }}</dd>
             <dt>Time slot</dt><dd>{{ $booking->timeLabel() }}</dd>
             <dt>Riders</dt><dd>{{ $booking->riders }}</dd>
             <dt>Total</dt><dd>{{ config('atv.currency') }} {{ number_format($booking->total_amount, 2) }}</dd>
-            <dt>Notes</dt><dd class="pre-line">{{ $booking->notes ?: '—' }}</dd>
+            <dt>Notes</dt><dd class="pre-line">@if ($isDemo && $booking->notes)<span class="muted">Hidden in the demo</span>@else{{ $booking->notes ?: '—' }}@endif</dd>
             <dt>Booked at</dt><dd>{{ $booking->created_at->format('j M Y, g:i A') }}</dd>
         </dl>
 

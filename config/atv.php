@@ -21,6 +21,15 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    // Public read-only demo admin, so portfolio visitors can look around the admin panel.
+    // Its login is shown on the staff login page and in the README; it can't change anything
+    // and sees customer details masked. Set DEMO_ADMIN_ENABLED=false to remove it.
+    'demo_admin' => [
+        'enabled' => (bool) env('DEMO_ADMIN_ENABLED', true),
+        'email' => env('DEMO_ADMIN_EMAIL', 'demo@atvbooking.test'),
+        'password' => env('DEMO_ADMIN_PASSWORD', 'demo-viewer'),
+    ],
+
     'payment_methods' => [
         'fpx' => 'FPX Online Banking',
         'card' => 'Credit / Debit Card',

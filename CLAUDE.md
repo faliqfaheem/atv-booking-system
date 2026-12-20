@@ -18,7 +18,7 @@ php artisan key:generate
 php artisan migrate --seed      # say yes to creating the SQLite database
 ```
 Local admin login: `admin@atvbooking.test` / `password` (local only).
-Tests: `php artisan test` (34 feature tests; they must stay green on SQLite and PostgreSQL).
+Tests: `php artisan test` (40 feature tests; they must stay green on SQLite and PostgreSQL).
 `FrontEndTest` guards the front-end rules below (security headers, split stylesheets, skip link, no inline handlers,
 errors linked to fields, admin login rate limit).
 
@@ -46,8 +46,13 @@ errors linked to fields, admin login rate limit).
   and confirms the booking. After payment, `booking/show` shows a one-time "Booking confirmed" `<dialog>` (session flash `just_paid`).
 - Admin panel at `/admin` (users with `is_admin`): dashboard, bookings search/filter/status, packages CRUD
   (packages that have bookings are hidden, not deleted). Re-activating a booking checks capacity with `capacityLeft()`.
-- Seeder: creates packages only if the table is empty, and the admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD`
-  (refuses weak passwords in production). It runs on every deploy, so it must stay idempotent.
+- Public read-only demo admin (`users.is_demo`, config `atv.demo_admin`, default `demo@atvbooking.test` / `demo-viewer`,
+  shown on the login page and README). `BlockDemoWrites` bounces every non-GET admin request except logout; admin views
+  get `$isDemo` (view composer in `AppServiceProvider`) and show `maskedName/Email/Phone()` and hide notes; demo search is
+  reference-only. Any new admin view showing customer data must mask it for `$isDemo`.
+- Seeder: creates packages only if the table is empty, the admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD`
+  (refuses weak passwords in production), and the demo admin (removed when `DEMO_ADMIN_ENABLED=false`).
+  It runs on every deploy, so it must stay idempotent.
 
 ## Design system (keep consistent)
 "Night ride" look. All colours, fonts and radii live in `public/css/base/tokens.css` (the only place they're defined).

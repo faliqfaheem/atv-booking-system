@@ -24,6 +24,9 @@
         </form>
     </nav>
     <main class="admin-main" id="main" tabindex="-1">
+        @if ($isDemo)
+            <x-alert type="info"><strong>Read-only demo.</strong> Look around freely: changes aren't saved, and customer details are masked.</x-alert>
+        @endif
         <x-flash />
         @yield('content')
     </main>

@@ -5,7 +5,7 @@
 <h1>Bookings</h1>
 
 <form method="GET" class="filters" role="search" aria-label="Filter bookings">
-    <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Search reference, name, email, phone" aria-label="Search">
+    <input type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="{{ $isDemo ? 'Search reference' : 'Search reference, name, email, phone' }}" aria-label="Search">
     <select name="status" aria-label="Status">
         <option value="">All statuses</option>
         @foreach (\App\Models\Booking::STATUSES as $s)
@@ -30,7 +30,7 @@
         @forelse ($bookings as $booking)
             <tr>
                 <td class="mono">{{ $booking->reference }}</td>
-                <td>{{ $booking->customer_name }}<div class="muted small">{{ $booking->customer_phone }}</div></td>
+                <td>{{ $isDemo ? $booking->maskedName() : $booking->customer_name }}<div class="muted small">{{ $isDemo ? $booking->maskedPhone() : $booking->customer_phone }}</div></td>
                 <td>{{ $booking->package->name }}</td>
                 <td>{{ $booking->booking_date->format('j M Y') }}<div class="muted small">{{ $booking->timeLabel() }}</div></td>
                 <td>{{ $booking->riders }}</td>

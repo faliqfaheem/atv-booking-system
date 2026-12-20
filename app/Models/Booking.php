@@ -176,4 +176,37 @@ class Booking extends Model
     {
         return Carbon::createFromFormat('H:i', $slot)->format('g:i A');
     }
+
+    /*
+     * Masked contact details for the public demo admin, which must not see real visitors' data.
+     */
+
+    /** "Priya Ramasamy" → "Priya R." */
+    public function maskedName(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->customer_name)) ?: [''];
+        $first = array_shift($parts);
+
+        return $parts ? $first.' '.mb_strtoupper(mb_substr(end($parts), 0, 1)).'.' : $first;
+    }
+
+    /** "priya@gmail.com" → "p•••@g•••.com" */
+    public function maskedEmail(): string
+    {
+        [$local, $domain] = array_pad(explode('@', $this->customer_email, 2), 2, '');
+        $tld = str_contains($domain, '.') ? Str::afterLast($domain, '.') : '';
+
+        return mb_substr($local, 0, 1).'•••@'.mb_substr($domain, 0, 1).'•••'.($tld !== '' ? '.'.$tld : '');
+    }
+
+    /** "+60 12-345 6789" → "+•• ••-••• ••89": keeps the format and the last two digits. */
+    public function maskedPhone(): string
+    {
+        $digits = preg_match_all('/\d/', $this->customer_phone);
+        $seen = 0;
+
+        return preg_replace_callback('/\d/', function ($m) use (&$seen, $digits) {
+            return ++$seen > $digits - 2 ? $m[0] : '•';
+        }, $this->customer_phone);
+    }
 }

@@ -2,6 +2,8 @@
 
 **Live demo:** https://atv-booking-system.onrender.com (free hosting: the first load after a quiet period can take ~30–50 seconds)
 
+**Try the admin panel:** https://atv-booking-system.onrender.com/admin/login with email `demo@atvbooking.test` and password `demo-viewer`. It's a read-only demo account: you can open every page, but changes aren't saved and customer details are masked.
+
 An online booking system for an ATV adventure park in Rinching, Semenyih, built with **Laravel 13** and **PostgreSQL**.
 
 Customers pick a ride package, date, time slot and number of riders, pay online (demo payment), and get a booking reference. Park staff manage bookings and packages in an admin panel.
@@ -22,6 +24,7 @@ Customers pick a ride package, date, time slot and number of riders, pay online 
 - Bookings: search by reference, name, email or phone; filter by status, package or date; update booking and payment status
 - Packages: create, edit, hide or delete (packages that have bookings are hidden instead of deleted)
 - Login rate limiting and an admin-only middleware
+- Read-only demo account for visitors: write requests are blocked, customer names, emails and phone numbers are masked, and search is limited to booking references
 
 **Quality**
 - Feature tests for the booking flow, overbooking, slot expiry, access control and admin actions
@@ -68,6 +71,7 @@ php artisan test
    - `APP_URL`: your Render URL, e.g. `https://atv-booking-system.onrender.com`
    - `DB_URL`: the Neon connection string
    - `ADMIN_EMAIL` / `ADMIN_PASSWORD`: your admin login (use a strong password)
+   - Optional: `DEMO_ADMIN_ENABLED=false` removes the public read-only demo login (on by default; `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` change it)
 4. Deploy. On startup the container runs the migrations. If the tables are empty, it also creates the four sample packages and your admin account. Later restarts never overwrite changes you make in the admin panel.
 
 On Render's free plan, the app goes to sleep after a period of no visits. The first visit after that takes about 30–50 seconds to load.
