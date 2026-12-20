@@ -6,7 +6,8 @@ Live site: https://atv-booking-system.onrender.com
 ## Stack
 - Laravel 13, PHP 8.3+ (Herd on Windows uses PHP 8.4, which is fine)
 - PostgreSQL on Neon in production; SQLite for local development
-- Blade templates + plain CSS (`public/css/app.css`) + vanilla JS. **No Vite/npm build step**, so keep it that way
+- Blade templates + plain CSS + vanilla JS, served straight from `public/`. **No Vite/npm build step**, so keep it that way
+  (`vite.config.ts` is an unused Laravel default)
 - Docker image (`Dockerfile`, `docker/entrypoint.sh`) deployed to Render (free plan, Singapore)
 
 ## Run locally (Windows + Laravel Herd)
@@ -18,7 +19,22 @@ php artisan key:generate
 php artisan migrate --seed      # say yes to creating the SQLite database
 ```
 Local admin login: `admin@atvbooking.test` / `password` (local only).
-Tests: `php artisan test` (27 feature tests; they must stay green on SQLite and PostgreSQL).
+Tests: `php artisan test` (34 feature tests; they must stay green on SQLite and PostgreSQL).
+`FrontEndTest` guards the front-end rules below (security headers, split stylesheets, skip link, no inline handlers,
+errors linked to fields, admin login rate limit).
+
+## Front-end structure
+- CSS is split into plain files under `public/css/`: `base/` (`tokens.css` = design tokens, `base.css`), `layout/`,
+  `components/` (buttons, forms, cards, feedback, tables, dialog, progress-steps), `pages/`, `admin/`, then
+  `utilities.css` and `print.css`. No `@import`: `partials/stylesheets.blade.php` links them in cascade order with a
+  `?v=<mtime>` cache-buster. A view adds page/layout-specific sheets by passing `$sheets`, which go before utilities.
+- JS: `public/js/app.js` (site-wide, deferred, via `partials/scripts.blade.php`) and `public/js/booking-form.js`.
+  JS is progressive enhancement only, so pages must work without it. No inline `on*=` handlers.
+- Blade components in `resources/views/components/`: `alert`, `flash`, `icon`, `progress-steps`, `summary-line`,
+  `form/field`, `form/error`, `booking/status-badges`.
+- Validation lives in Form Requests: `StoreBookingRequest`, `Admin/PackageRequest`.
+- `App\Http\Middleware\SecurityHeaders` (registered in `bootstrap/app.php`) sets nosniff, `X-Frame-Options: DENY`,
+  `Referrer-Policy` and `Permissions-Policy` on every web response. Admin login is rate-limited per IP.
 
 ## How it works
 - Guest booking only (no customer accounts, on purpose). Customers find bookings with reference + email at `/my-booking`.
@@ -35,8 +51,11 @@ Tests: `php artisan test` (27 feature tests; they must stay green on SQLite and 
   (refuses weak passwords in production). It runs on every deploy, so it must stay idempotent.
 
 ## Design system (keep consistent)
-Colors in `:root` of `app.css`: ink `#0f2a1f`, canopy `#2f5d3a`, laterite `#a83a17` (primary buttons),
-hi-vis yellow `#f2c230` (CTAs on dark, selected states), paper `#f2f3ee`. Fonts: Barlow Condensed (headings) + Barlow (body).
+"Night ride" look. All colours, fonts and radii live in `public/css/base/tokens.css` (the only place they're defined).
+Palette: black `#000000`, charcoal `#5a5653`, warm grey `#948f8a`, oxblood `#5c0e0d` (primary fills), cream `#eae8df` (text),
+surround `#302f2e`. Dark is the default (public site); admin pages put `.theme-light` on `<body>`, while `.sidebar`,
+`.summary-card` and `.ticket-head` always stay dark. Use the semantic tokens (`--bg`, `--surface`, `--text`, `--red`, …),
+not raw hex. Fonts: Chakra Petch (display/headings) + Barlow (body). Chamfered corners via `--cut`.
 Rules: sentence case, no all-caps labels, WCAG AA contrast, focus outlines visible, touch targets ≥ 44px.
 Hero photo: Unsplash (Manny Moreno), loaded from images.unsplash.com, and the credit must stay.
 
@@ -46,4 +65,4 @@ Hero photo: Unsplash (Manny Moreno), loaded from images.unsplash.com, and the cr
   click "Manual Deploy" in the Render dashboard, or connect GitHub in Render settings.
 - Env vars are set on Render (APP_KEY, DB_URL, ADMIN_EMAIL, ADMIN_PASSWORD, etc.). Never commit `.env` or secrets.
 - Neon: use the **direct** host in `DB_URL`, not the `-pooler` host. Migrations fail through the pooler.
-- There's no `composer.lock` yet: commit the one `composer install` creates so builds are reproducible.
+- `composer.lock` is committed so builds are reproducible; commit it again whenever dependencies change.
